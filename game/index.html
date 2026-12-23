@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable duel arena for autonomous bots</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", system-ui, sans-serif; background:#0b0f1a; color:#e8ecf6; }
+  header { display:flex; align-items:center; gap:18px; padding:12px 22px; background:linear-gradient(90deg,#141c33,#0b0f1a); border-bottom:2px solid #26335c; }
+  h1 { margin:0; font-size:34px; letter-spacing:1px; } h1 .accent{color:#ffb02e;}
+  .tag { color:#9fb0d8; font-size:15px; }
+  nav { margin-left:auto; display:flex; gap:8px; }
+  nav button, .btn { background:#1b2747; color:#e8ecf6; border:1px solid #3a4c86; border-radius:9px; padding:9px 16px; font-size:16px; cursor:pointer; }
+  nav button.on { background:#ffb02e; color:#191104; font-weight:700; border-color:#ffb02e; }
+  .btn:hover, nav button:hover { filter:brightness(1.25); }
+  .btn.primary { background:#ffb02e; color:#191104; font-weight:700; }
+  main { padding:16px 22px; max-width:1280px; margin:0 auto; }
+  .controls { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:14px; font-size:16px; }
+  select, input, textarea { background:#121a30; color:#e8ecf6; border:1px solid #3a4c86; border-radius:8px; padding:8px 10px; font-size:16px; }
+  .hashbar { display:flex; gap:26px; align-items:baseline; background:#121a30; border:1px solid #3a4c86; border-radius:12px; padding:8px 18px; margin-bottom:14px; }
+  .hashbar .seed { font-size:30px; font-weight:800; color:#ffb02e; }
+  .hashbar .hash { font-size:30px; font-weight:800; font-family:Consolas,monospace; color:#57e6a9; }
+  .hashbar .lbl { color:#9fb0d8; font-size:14px; text-transform:uppercase; letter-spacing:2px; }
+  .versus { display:grid; grid-template-columns:1fr 300px 1fr; gap:16px; align-items:stretch; }
+  .botcard { background:linear-gradient(160deg,#182448,#101830); border:2px solid #3a4c86; border-radius:16px; padding:16px 20px; }
+  .botcard.winner { border-color:#57e6a9; box-shadow:0 0 22px #57e6a955; }
+  .botcard .name { font-size:32px; font-weight:800; }
+  .botcard .seat { color:#9fb0d8; font-size:14px; text-transform:uppercase; letter-spacing:2px; }
+  .botcard .score { font-size:64px; font-weight:900; line-height:1.05; }
+  .botcard .score small { font-size:18px; color:#9fb0d8; font-weight:400; }
+  .bar { height:20px; background:#0b0f1a; border:1px solid #3a4c86; border-radius:10px; overflow:hidden; margin:8px 0 4px; }
+  .bar i { display:block; height:100%; background:linear-gradient(90deg,#2e9bff,#57e6a9); transition:width .35s; }
+  .cap { font-size:16px; color:#c7d3f2; }
+  .bid { margin-top:10px; font-size:22px; } .bid b { font-size:34px; color:#ffb02e; }
+  .ordercard { background:#1a1430; border:2px dashed #7a5cff; border-radius:16px; padding:16px; text-align:center; }
+  .ordercard .big { font-size:46px; font-weight:900; }
+  .ordercard .sub { color:#c9bfff; font-size:16px; line-height:1.5; }
+  .reason { margin:14px 0; font-size:21px; background:#121a30; border-left:6px solid #ffb02e; padding:12px 16px; border-radius:8px; min-height:52px; }
+  .transport { display:flex; gap:10px; align-items:center; margin:10px 0 14px; }
+  .transport .pos { font-size:18px; color:#9fb0d8; margin-left:8px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th, td { padding:6px 10px; border-bottom:1px solid #26335c; text-align:left; }
+  th { color:#9fb0d8; text-transform:uppercase; font-size:12px; letter-spacing:1px; }
+  tr.cur td { background:#2a3a6e; font-weight:700; }
+  tr.dim td { color:#6d7ea8; }
+  .win { color:#57e6a9; font-weight:700; } .lose{color:#ff7a7a;}
+  .scroll { max-height:250px; overflow:auto; border:1px solid #26335c; border-radius:12px; }
+  .rules { color:#9fb0d8; font-size:14px; margin-top:12px; line-height:1.55; }
+  pre { background:#0e1426; border:1px solid #26335c; border-radius:12px; padding:16px; font-size:15px; overflow:auto; line-height:1.5; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  textarea { width:100%; height:170px; font-family:Consolas,monospace; font-size:12px; }
+  h2 { font-size:26px; margin:6px 0 12px; } .delta{font-size:40px;font-weight:900;}
+  .pos-d{color:#57e6a9;} .neg-d{color:#ff7a7a;}
+</style>
+</head>
+<body>
+<header>
+  <h1>BOT<span class="accent">ARENA</span></h1>
+  <div class="tag">sealed-bid delivery duels · deterministic · replayable</div>
+  <nav id="tabs"></nav>
+</header>
+<main id="app"></main>
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>
